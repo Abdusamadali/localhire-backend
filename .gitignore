@@ -31,3 +31,24 @@ build/
 
 ### VS Code ###
 .vscode/
+.env
+.env.*
+!.env.example
+
+
+### Environment variables and secrets ###
+.env
+.env.*
+!.env.example
+
+### Private Spring configuration ###
+application-local.yml
+application-prod.yml
+
+### Logs ###
+*.log
+logs/
+
+### OS files ###
+.DS_Store
+Thumbs.db
