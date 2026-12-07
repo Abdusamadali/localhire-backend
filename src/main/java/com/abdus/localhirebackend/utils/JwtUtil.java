@@ -4,6 +4,7 @@ package com.abdus.localhirebackend.utils;
 import com.abdus.localhirebackend.entity.AppUser;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.security.Keys;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
 
 import javax.crypto.SecretKey;
@@ -12,7 +13,9 @@ import java.util.Date;
 
 @Component
 public class JwtUtil {
-    private final String SECRET = "my_super_secure_jwt_secret_key_123456";
+    @Value("${jwt.secret}")
+    private String SECRET;
+
 
     public SecretKey getSecretKey(){
         return Keys.hmacShaKeyFor(SECRET.getBytes(StandardCharsets.UTF_8));
